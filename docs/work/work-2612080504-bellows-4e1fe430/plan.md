@@ -72,7 +72,9 @@ dest must be under `docs/kb/peers/`, so it can't land in the run folder):
 - Round 1: offer `1f40f1af-…`, sha256 `e3d62a3e…8167e` (checked). Names: `CORS_ALLOWED_ORIGINS` (default
   `http://localhost:4200`), `PORT` 8080, `apiUrl` with `/api`, `Authorization: Token`, no credentials.
   Reply OPTION (msg `3fde92f0-…`): make the `apiUrl` mechanism in §2 neutral, since it's pending decision 1.
-  Waiting for the re-offer.
+- Round 2: offer `155c07c6-…`, sha256 `e3137bec02f97675a2f2bbc3328eac53959dfe6308b24f283c08356a608556cd`
+  (checked; diff vs round 1 is only §2, now mechanism-neutral). Reply AGREED (msg `f9c84e3e-…`).
+  Agreed copy, byte-identical (same sha256): `contract.md` in this run folder.
 
 ## Open decisions (asked in one flare)
 
