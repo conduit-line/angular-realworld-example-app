@@ -1,2 +1,4 @@
 {"seq":1,"ts":"2026-12-08T06:10:25Z","type":"status_changed","phase":"research","attempt":1,"to":"in_progress"}
 {"seq":2,"ts":"2026-12-08T06:13:20Z","type":"phase_done","phase":"research","attempt":1}
+{"seq":3,"ts":"2026-12-08T06:15:18Z","type":"status_changed","phase":"plan","attempt":1,"to":"in_progress"}
+{"seq":4,"ts":"2026-12-08T06:16:39Z","type":"phase_done","phase":"plan","attempt":1}
