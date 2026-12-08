@@ -66,7 +66,13 @@ check its sha256, reply AGREED/REJECT/OPTION. What this side needs from it: allo
 `Content-Type`; methods GET/POST/PUT/DELETE/OPTIONS; no credentials; the allowed-origins env var name and
 default (must include `http://localhost:4200`); the API's local port/base path.
 
-Rounds: none yet (waiting for the provider's offer).
+Rounds (contract pulled to `docs/kb/peers/golang-gin-realworld-example-app/…/contract.md`; transfer
+dest must be under `docs/kb/peers/`, so it can't land in the run folder):
+
+- Round 1: offer `1f40f1af-…`, sha256 `e3d62a3e…8167e` (checked). Names: `CORS_ALLOWED_ORIGINS` (default
+  `http://localhost:4200`), `PORT` 8080, `apiUrl` with `/api`, `Authorization: Token`, no credentials.
+  Reply OPTION (msg `3fde92f0-…`): make the `apiUrl` mechanism in §2 neutral, since it's pending decision 1.
+  Waiting for the re-offer.
 
 ## Open decisions (asked in one flare)
 
