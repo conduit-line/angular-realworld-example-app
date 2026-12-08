@@ -6,3 +6,4 @@
 {"seq":6,"ts":"2026-12-08T06:20:55Z","type":"phase_done","phase":"implement","attempt":1}
 {"seq":7,"ts":"2026-12-08T06:22:08Z","type":"status_changed","phase":"review","attempt":1,"to":"in_progress"}
 {"seq":8,"ts":"2026-12-08T06:25:23Z","type":"phase_done","phase":"review","attempt":1}
+{"seq":9,"ts":"2026-12-08T06:27:08Z","type":"status_changed","phase":"commit","attempt":1,"to":"in_progress"}
