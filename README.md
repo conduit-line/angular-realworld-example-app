@@ -23,6 +23,26 @@ bun run start
 
 Run `bun run setup` again after a `git pull` that updates the `realworld` submodule.
 
+### Using your own API
+
+By default the app talks to the public demo API, `https://api.realworld.show/api`. To use another API, set
+`apiUrl` in [`src/config.js`](src/config.js):
+
+```js
+window.__CONDUIT_CONFIG__ = { apiUrl: 'http://localhost:8080/api' };
+```
+
+- The value is the API base URL, including `/api`. A trailing `/` is removed.
+- `null`, an empty value or a missing `config.js` means the demo API.
+- `config.js` is copied as-is next to `index.html` in the build, so you can point a built app at another API by
+  editing `dist/angular-conduit/browser/config.js`, without rebuilding.
+
+To run the app with the [Conduit Go API](https://github.com/conduit-line/golang-gin-realworld-example-app)
+locally, start the API on port 8080 (see its README, section
+[Run with the web app](https://github.com/conduit-line/golang-gin-realworld-example-app#run-with-the-web-app)),
+set `apiUrl` to `http://localhost:8080/api` and run `bun run start`. The API allows `http://localhost:4200` by
+default (`CORS_ALLOWED_ORIGINS`). The app sends the token as `Authorization: Token <jwt>`, with no cookies.
+
 ### Building the project
 
 Run `bun run build` to build the project. The build artifacts will be stored in the `dist/` directory.

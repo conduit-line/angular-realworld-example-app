@@ -30,6 +30,11 @@
                 "glob": "_redirects",
                 "input": "src",
                 "output": "/"
+              },
+              {
+                "glob": "config.js",
+                "input": "src",
+                "output": "/"
               }
             ],
             "styles": ["realworld/assets/theme/styles.css"],
