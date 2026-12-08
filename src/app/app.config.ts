@@ -10,6 +10,7 @@ import { tokenInterceptor } from './core/interceptors/token.interceptor';
 import { errorInterceptor } from './core/interceptors/error.interceptor';
 import { EMPTY } from 'rxjs';
 import { User } from './core/auth/user.model';
+import { API_URL } from './core/config/api-url';
 
 /**
  * Debug interface for testing - exposes app state in a framework-agnostic way.
@@ -72,6 +73,8 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideHttpClient(withInterceptors([apiInterceptor, tokenInterceptor, errorInterceptor])),
     provideAppInitializer(() => {
+      // Resolve the API URL at start-up, so a bad config.js value fails here, not on every request.
+      inject(API_URL);
       const initializerFn = initAuth(inject(JwtService), inject(UserService));
       return initializerFn();
     }),
