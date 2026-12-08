@@ -5,7 +5,7 @@ as default; README says how to run against the Go API; tests prove it. CORS itse
 
 ## Changes, file by file
 
-Recommended config mechanism (decision 1, pending): runtime `config.js` read before the app boots.
+Config mechanism (decision 1, decided): runtime `config.js` read before the app boots.
 
 - `src/config.js` (new): `window.__CONDUIT_CONFIG__ = { apiUrl: null };` — `null` means the default. Copied
   to the build root via `angular.json` assets, so one build zip (see `deploy.yml`) can be pointed at any API by
@@ -25,6 +25,10 @@ Recommended config mechanism (decision 1, pending): runtime `config.js` read bef
     `fakeAsync`/`waitForAsync`). Keep the single `initTestEnvironment`.
   - The 6 existing specs: remove their own `zone.js` imports and `beforeAll(initTestEnvironment)`.
   - No new dependency, so `bun.lock` stays untouched (bun is not available here to regenerate it).
+
+- `.github/workflows/unit-tests.yml` (new, decision 2): on push/PR to main/master, like `lint.yml`:
+  checkout, `oven-sh/setup-bun@v2`, `bun install`, `bunx vitest run`. Can't be run here (no bun); review
+  checks it by reading and by running the same `vitest run` with Node 22.
 
 ## Tests and commands
 
@@ -51,6 +55,7 @@ Recommended config mechanism (decision 1, pending): runtime `config.js` read bef
 | 401 on `/user` handled as before  | custom URL                                  | chain spec: `purgeAuth` not called for `/user`         |
 | One build, many environments      | built app, edit `config.js` only            | build output contains `config.js`; README step         |
 | App boots if `config.js` 404s     | file removed from deploy                    | `window.__CONDUIT_CONFIG__` undefined → default (spec) |
+| Unit tests run on every PR        | push/PR to main                             | `unit-tests.yml` present; same `vitest run` green here |
 
 ## Decided here (no reasonable alternative to ask about)
 
@@ -79,6 +84,8 @@ dest must be under `docs/kb/peers/`, so it can't land in the run folder):
 ## Open decisions (asked in one flare)
 
 1. Config mechanism: runtime `config.js` (recommended) vs build-time `environment.ts` + `fileReplacements`
-   vs runtime `config.json` fetched at startup. — pending
-2. Add `vitest` to CI (`.github/workflows/lint.yml` or a new job) in this change. — pending
+   vs runtime `config.json` fetched at startup. — Decided: runtime `config.js` (person's answer, accepted
+   the recommendation, 2026-12-08T05:51:38Z).
+2. Add `vitest` to CI in this change. — Decided: add it, as a new `unit-tests.yml` workflow (person's
+   answer, accepted the recommendation, 2026-12-08T05:51:38Z).
 3. Allowed origins: the API's question; owned by the provider's plan and contract.
